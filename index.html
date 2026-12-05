@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>신체활동 할리갈리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4efe4;--ink:#2b2b2b;--line:#cfc6b4;--card:#fffdf8;--muted:#6b6457}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -21,6 +24,10 @@ h1{font-size:30px;font-weight:700;border-bottom:2px solid var(--ink);padding-bot
 fieldset{border:1px solid var(--line);background:var(--card);padding:14px 18px 16px;margin-bottom:16px}
 legend{padding:0 6px;font-weight:700;font-size:16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 8px}
+.grp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:15px}
+.grp:first-child{margin-top:4px}
+.grp span{font-size:12px;color:var(--muted)}
+.maker{text-align:center;font-size:14px;color:var(--muted);margin:26px 0 8px}
 .act{display:flex;flex-direction:column;align-items:center;gap:6px;width:128px;padding:10px 6px;border:1px solid var(--line);background:#fff;font-size:14px}
 .act svg{width:58px;height:58px}
 .act.sel{border:2px solid var(--ink);padding:9px 5px;font-weight:700}
@@ -71,6 +78,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text;-we
 .seat-top{left:50%;top:.6vmin;transform:translateX(-50%) rotate(180deg)}
 .seat-left{left:14.6vmin;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
 .seat-right{left:calc(100% - 14.6vmin);top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+.seat-ul,.seat-ur{left:50%;top:50%;transform:translate(-50%,-50%)}
 .panel.turn{border:.6vmin solid var(--pc);padding:.9vmin}
 .panel.rang{background:var(--pc)}
 .panel.out{opacity:.45}
@@ -128,16 +136,148 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text;-we
 .rank{list-style:none;font-size:3vmin;line-height:1.6}
 .rank li:first-child{font-weight:700}
 .rank b{margin-left:1vmin}
+
+/* ================= 만화 테마 ================= */
+:root{--ink:#2b2b2b;--fun:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--sky:#bfe8ff;--sun:#ffd43b}
+/* 설정 화면 배경: 하늘 + 구름 + 물방울 */
+#setup{background:
+  radial-gradient(circle at 12% 8%,#fff 0 38px,transparent 39px),
+  radial-gradient(circle at 17% 6%,#fff 0 46px,transparent 47px),
+  radial-gradient(circle at 22% 9%,#fff 0 34px,transparent 35px),
+  radial-gradient(circle at 84% 14%,#fff 0 30px,transparent 31px),
+  radial-gradient(circle at 89% 12%,#fff 0 40px,transparent 41px),
+  radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 4px) 0 0/34px 34px,
+  linear-gradient(180deg,#9fdcff 0%,#d6f1ff 55%,#fff6d6 100%);background-attachment:local}
+.wrap{padding-top:22px}
+h1.logo{border:0;padding:0;margin:6px 0 4px;text-align:center;font-family:var(--fun);font-weight:400;font-size:52px;line-height:1.1;letter-spacing:1px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px}
+h1.logo .ch{display:inline-block;color:var(--c);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);animation:wob 2.4s ease-in-out infinite;animation-delay:calc(var(--d) * .12s)}
+h1.logo .sp{width:16px}
+h1.logo .bellico{width:58px;height:58px;margin-right:8px;animation:swing 1.6s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes wob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.lead{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;margin:18px 0 22px;color:var(--ink);font-size:16px;box-shadow:0 5px 0 var(--ink)}
+.lead:after{content:"";position:absolute;left:50%;top:-14px;width:22px;height:22px;background:#fff;border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+fieldset{position:relative;border:3px solid var(--ink);border-radius:24px;background:#fff;padding:26px 18px 18px;margin:30px 0 18px;box-shadow:0 7px 0 var(--ink)}
+legend{position:absolute;top:-18px;left:18px;padding:5px 16px;font-family:var(--fun);font-weight:400;font-size:19px;background:var(--lg,#ffd43b);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink)}
+fieldset:nth-of-type(1){--lg:#ffd43b}fieldset:nth-of-type(2){--lg:#ffa8c5}fieldset:nth-of-type(3){--lg:#8ce99a}fieldset:nth-of-type(4){--lg:#a5d8ff}fieldset:nth-of-type(5){--lg:#d0bfff}
+.grp{border:0;margin:18px 0 6px;padding:0}
+.grp b{font-family:var(--fun);font-weight:400;font-size:18px;background:var(--gc);color:#fff;padding:4px 14px 4px 10px;border:3px solid var(--ink);border-radius:14px;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.grp b:before{content:var(--gi);margin-right:6px}
+.grp span{font-size:13px;color:var(--ink);background:#fff6d6;border:2px solid var(--ink);border-radius:10px;padding:2px 8px}
+.grp0{--gc:#ff8a3d;--gi:"💪"}.grp1{--gc:#2fb35a;--gi:"🏃"}.grp2{--gc:#3b8beb;--gi:"🧘"}.grp3{--gc:#9b59d0;--gi:"⚽"}.grp4{--gc:#ef5b8c;--gi:"✏️"}
+.acts{gap:12px}
+.act{position:relative;border:3px solid var(--ink);border-radius:18px;background:#fff;padding:10px 6px 9px;font-family:var(--fun);font-size:15px;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,filter .2s}
+.act:not(.sel){opacity:1;filter:grayscale(.9);background:#f1f3f5;border-color:#868e96;box-shadow:0 4px 0 #868e96}
+.act:not(.sel) span{color:#5c636a}
+.act.sel{border:3px solid var(--ink);padding:10px 6px 9px;font-weight:400;background:#fff9db;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.act.sel:after{content:"✓";position:absolute;top:-10px;right:-10px;width:28px;height:28px;line-height:24px;border-radius:50%;background:#51cf66;color:#fff;border:3px solid var(--ink);font-size:17px;font-weight:700;font-family:sans-serif}
+.act:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.act small{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.opt{font-family:var(--fun);font-size:17px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:9px 16px;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt.sel{border:3px solid var(--ink);padding:9px 16px;font-weight:400;background:var(--sun);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.opt.sm{padding:5px 12px;font-size:15px}
+.opt.dark{background:#4dabf7;color:#fff;border-color:var(--ink)}
+.opt.danger{background:#fff0f0;color:#e03131;border-color:var(--ink)}
+.hint.warn{color:#e03131}
+#editor input[type=text],.names input{border:3px solid var(--ink);border-radius:12px;padding:8px 10px}
+.names label{font-family:var(--fun);font-size:16px}
+.sw{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.myrow{border:3px solid var(--ink);border-radius:14px}
+.editor{border-top:3px dashed var(--ink)}
+.editor h3{font-family:var(--fun);font-weight:400;font-size:18px}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--ink)}
+.swatch.sel{outline:4px solid var(--ink);transform:scale(1.1)}
+.pic{border:2px solid var(--ink);border-radius:12px}
+.pic.sel{border:3px solid var(--ink);padding:5px 1px;background:#fff9db}
+.lab{font-family:var(--fun);font-size:17px}
+.rules{line-height:1.85;font-size:15px}
+.rules li::marker{font-family:var(--fun);color:#ff8a3d;font-weight:700}
+.start{font-family:var(--fun);font-weight:400;font-size:30px;letter-spacing:2px;background:#ff6b6b;color:#fff;border:4px solid var(--ink);border-radius:26px;padding:16px;margin-top:26px;box-shadow:0 8px 0 var(--ink);text-shadow:0 3px 0 rgba(0,0,0,.25);animation:bob 1.8s ease-in-out infinite}
+.start:before{content:"▶ "}
+.start:active{animation:none;transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.maker{display:table;margin:28px auto 6px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 18px;color:var(--ink);font-family:var(--fun);font-size:15px;box-shadow:0 3px 0 var(--ink)}
+
+/* 게임 화면 */
+#game{background:radial-gradient(circle,rgba(255,255,255,.7) 2.5px,transparent 3.5px) 0 0/4.2vmin 4.2vmin,radial-gradient(ellipse at center,#fff4c2 0%,#ffe08a 45%,#ffc966 100%)}
+.panel{border:.5vmin solid var(--ink);border-radius:3vmin;background:rgba(255,255,255,.82);padding:1vmin;box-shadow:0 .8vmin 0 rgba(43,43,43,.85)}
+.panel.turn{border:.6vmin solid var(--pc);padding:.9vmin;background:#fff;animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 .8vmin 0 var(--ink),0 0 0 0 var(--pc)}50%{box-shadow:0 .8vmin 0 var(--ink),0 0 0 1.4vmin rgba(255,255,255,0)}}
+.panel.rang{animation:flash .35s ease-in-out 2}
+@keyframes flash{50%{filter:brightness(1.25)}}
+.panel.out{filter:grayscale(1)}
+.slot .empty{border:.45vmin dashed #c9b37a;border-radius:2vmin;background:rgba(255,255,255,.5);font-family:var(--fun);color:#b39b5c}
+.flipin{animation:flip3d .42s cubic-bezier(.3,1.5,.5,1)}
+@keyframes flip3d{0%{transform:perspective(60vmin) rotateY(90deg) scale(.85)}60%{transform:perspective(60vmin) rotateY(-12deg) scale(1.06)}100%{transform:none}}
+.pname{font-family:var(--fun);font-weight:400;font-size:3.2vmin}
+.badge{border-radius:50%;border:.35vmin solid var(--ink);font-family:var(--fun);width:3.8vmin;height:3.8vmin;line-height:3.1vmin}
+.cnt{font-family:var(--fun)}
+.flip{font-family:var(--fun);font-weight:400;font-size:3.4vmin;border:.45vmin solid #adb5bd;border-radius:2vmin;background:#f1f3f5;color:#adb5bd;box-shadow:0 .6vmin 0 #adb5bd}
+.panel.turn .flip{background:var(--pc);border-color:var(--ink);color:#fff;box-shadow:0 .7vmin 0 var(--ink);text-shadow:0 .3vmin 0 rgba(0,0,0,.3);animation:nudge 1s ease-in-out infinite}
+.panel.turn .flip:active{animation:none;transform:translateY(.6vmin);box-shadow:0 .1vmin 0 var(--ink)}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.ringbtn{border-radius:3vmin;background:radial-gradient(circle at 35% 28%,#ffe78a 0%,#ffc933 45%,#f0a500 100%);box-shadow:inset 0 -.8vmin 0 rgba(0,0,0,.15),0 .8vmin 0 var(--ink);font-family:var(--fun);font-weight:400;color:var(--ink);transition:transform .08s}
+.ringbtn svg{filter:drop-shadow(0 .4vmin 0 rgba(0,0,0,.25))}
+.ringbtn .rb-t{font-size:3.8vmin}
+.ringbtn:active,.ringbtn.boing{transform:translateY(.6vmin) scale(.94);box-shadow:inset 0 -.4vmin 0 rgba(0,0,0,.15),0 .2vmin 0 var(--ink)}
+.ringbtn.boing svg{animation:swing .25s ease-in-out 2}
+.panel.wait .ringbtn{animation:bob 1s ease-in-out infinite}
+.panel.ready .ringbtn{background:var(--pc);color:#fff}
+.panel.wait .tm,.panel.ready .tm{font-family:var(--fun);font-weight:400;font-size:2.4vmin}
+.panel.wait .tm{color:#e03131}
+.panel.ready .tm{color:#2b8a3e}
+#bell{filter:drop-shadow(0 .8vmin 0 rgba(43,43,43,.85))}
+#bellWrap.shake #bell{animation:bshake .5s ease-in-out}
+@keyframes bshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) scale(1.08)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+#pauseBtn{border:.45vmin solid var(--ink);border-radius:50%;background:#fff;font-family:var(--fun);box-shadow:0 .5vmin 0 var(--ink)}
+
+/* 안내 화면 */
+#overlay{background:radial-gradient(circle,rgba(255,255,255,.6) 2.5px,transparent 3.5px) 0 0/4.2vmin 4.2vmin,rgba(191,232,255,.96)}
+#overlay.ok{background:radial-gradient(circle,rgba(255,255,255,.6) 2.5px,transparent 3.5px) 0 0/4.2vmin 4.2vmin,rgba(211,249,216,.96)}
+#overlay.bad{background:radial-gradient(circle,rgba(255,255,255,.6) 2.5px,transparent 3.5px) 0 0/4.2vmin 4.2vmin,rgba(255,227,227,.96)}
+.half{overflow:hidden}
+.half.bottom{border-top:.5vmin dashed rgba(43,43,43,.35)}
+.ovbox{position:relative;z-index:1;background:#fff;border:.55vmin solid var(--ink);border-radius:4vmin;padding:2.4vmin 3.4vmin;box-shadow:0 1vmin 0 var(--ink);animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+#overlay.bad .ovbox{animation:popin .45s cubic-bezier(.3,1.6,.5,1),shake .5s .45s}
+@keyframes popin{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-1.4vmin)}40%,80%{transform:translateX(1.4vmin)}}
+.ovbox .big{animation:hop 1s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-2vmin) scale(1.05,.95)}55%{transform:translateY(0) scale(.95,1.05)}}
+.ovtitle{font-family:var(--fun);font-weight:400;font-size:5.6vmin;-webkit-text-stroke:.25vmin var(--ink);paint-order:stroke fill;text-shadow:0 .5vmin 0 var(--ink)}
+#overlay.ok .ovtitle{color:#51cf66}
+#overlay.bad .ovtitle{color:#ff6b6b}
+#overlay.pause .ovtitle{color:#4dabf7}
+#overlay.ok .ovtitle:before{content:"🎉 "}
+#overlay.bad .ovtitle:before{content:"😵 "}
+.ovsub{color:#495057}
+.ovtask{font-family:var(--fun)}
+.counter{font-family:var(--fun);font-weight:400;font-size:8vmin;color:#ff922b;-webkit-text-stroke:.3vmin var(--ink);paint-order:stroke fill;text-shadow:0 .6vmin 0 var(--ink)}
+.counter.pop{animation:cpop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes cpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ovbtns button{font-family:var(--fun);font-weight:400;font-size:3.2vmin;border:.45vmin solid var(--ink);border-radius:2.4vmin;background:#4dabf7;color:#fff;box-shadow:0 .7vmin 0 var(--ink)}
+.ovbtns button+button{background:#fff;color:var(--ink)}
+.ovbtns button:active{transform:translateY(.5vmin);box-shadow:0 .2vmin 0 var(--ink)}
+.rank{font-family:var(--fun)}
+.rank li:first-child:before{content:"👑 "}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:2}
+.confetti i{position:absolute;top:-3vmin;width:1.6vmin;height:2.4vmin;border-radius:.4vmin;border:.25vmin solid rgba(43,43,43,.6);animation:fall 2s ease-in forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(60vh) rotate(var(--r));opacity:0}}
+
+.panel.rang{background:var(--pc)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media (max-width:600px){h1.logo{font-size:38px}h1.logo .bellico{width:42px;height:42px}}
 </style>
 </head>
 <body>
 
 <div id="setup" class="screen on"><div class="wrap">
-  <h1>신체활동 할리갈리</h1>
+  <h1 class="logo" aria-label="신체활동 할리갈리"><svg class="bellico" viewBox="0 0 40 40"><path d="M20 5c-1.6 0-2.6 1-2.6 2.4C11.8 8.6 9 13 9 19v7l-3 4h28l-3-4v-7c0-6-2.8-10.4-8.4-11.6C22.6 6 21.6 5 20 5z" fill="#ffd43b" stroke="#2b2b2b" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="33.5" r="3.4" fill="#ff922b" stroke="#2b2b2b" stroke-width="2.4"/><path d="M14 14q2-4 5-4.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span class="ch" style="--c:#ff6b6b;--d:0">신</span><span class="ch" style="--c:#ffa94d;--d:1">체</span><span class="ch" style="--c:#ffd43b;--d:2">활</span><span class="ch" style="--c:#69db7c;--d:3">동</span><span class="sp"></span><span class="ch" style="--c:#4dabf7;--d:4">할</span><span class="ch" style="--c:#9775fa;--d:5">리</span><span class="ch" style="--c:#f783ac;--d:6">갈</span><span class="ch" style="--c:#ff6b6b;--d:7">리</span></h1>
   <p class="lead">태블릿 한 대를 책상 가운데에 눕혀 두고 2~4명이 둘러앉아 하는 게임입니다. 같은 동작이 정확히 5개가 되면 <b>자기 앞에 있는 종 버튼</b>을 누르세요.</p>
 
   <fieldset><legend>동작 카드</legend>
-    <div id="actPick" class="acts"></div>
+    <div id="actPick"></div>
     <p id="actHint" class="hint"></p>
     <p id="dupHint" class="hint warn"></p>
     <p id="secHint" class="hint"></p>
@@ -166,7 +306,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text;-we
   <fieldset><legend>규칙</legend>
     <ol class="rules">
       <li>시작하기 전에 모두 자기 앞의 종 버튼을 한 번씩 눌러 자기 자리를 확인합니다. 모두 누르면 게임이 시작됩니다.</li>
-      <li>자기 차례에 [뒤집기]를 누르면 카드가 한 장 펼쳐집니다. 순서는 아래 → 왼쪽 → 위 → 오른쪽(시계 방향)입니다.</li>
+      <li>자기 차례에 [뒤집기]를 누르면 카드가 한 장 펼쳐집니다. 순서는 시계 방향입니다(4명: 아래 → 왼쪽 → 위 → 오른쪽, 3명: 아래 → 왼쪽 위 → 오른쪽 위). 3명일 때는 태블릿 둘레에 120도 간격으로 앉습니다.</li>
       <li>각자 맨 위에 펼쳐진 카드만 셉니다. 같은 동작이 <b>정확히 5개</b>가 되면 <b>자기 앞에 있는 종 버튼</b>을 누릅니다. 가운데 종은 누가 눌렀는지 보여 주기만 합니다.</li>
       <li>가장 먼저 누른 사람이 펼쳐진 카드를 모두 가져가고, 모두 함께 그 동작을 합니다.</li>
       <li>잘못 누르면 다른 사람에게 카드를 1장씩 주고, 혼자 벌칙 동작을 합니다.</li>
@@ -175,6 +315,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text;-we
   </fieldset>
 
   <button id="startBtn" class="start" type="button">게임 시작</button>
+  <p class="maker">제작자: 서울조원초등학교 교사 신승욱</p>
 </div></div>
 
 <div id="game" class="screen">
@@ -190,52 +331,144 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text;-we
 
 /* ===== 기본 동작 기호(40x40) ===== */
 var BUILTIN=[
- {id:'b0',name:'개구리 점프',color:'#2e8b47',tempo:1500,unit:'회',
+ {id:'b0',g:'체력 운동',name:'개구리 점프',color:'#2e8b47',tempo:1500,unit:'회',
   lines:'<path d="M20 20 L20 26 M20 26 L13 29 L14 33 M20 26 L27 29 L26 33 M20 21 L17.5 31 M20 21 L22.5 31"/><path d="M8 13 Q20 -1 32 13 M27.3 11.3 L32 13 L31.1 8.1" stroke-width="2.2"/>',
   heads:'<circle cx="20" cy="16" r="3.6"/>'},
- {id:'b1',name:'팔벌려높이뛰기',color:'#c8372d',tempo:1000,unit:'회',
+ {id:'b1',g:'체력 운동',name:'팔벌려높이뛰기',color:'#c8372d',tempo:1000,unit:'회',
   lines:'<path d="M20 11 L20 23 M20 14 L9 5 M20 14 L31 5 M20 23 L11 34 M20 23 L29 34"/>',
   heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
- {id:'b2',name:'팔굽혀펴기',color:'#2a62b8',tempo:1800,unit:'회',
+ {id:'b2',g:'체력 운동',name:'팔굽혀펴기',color:'#2a62b8',tempo:1800,unit:'회',
   lines:'<path d="M12 19 L33 26 M14 20 L14 29.5 M33 26 L35 29.5"/><path d="M4 31 L37 31" stroke-width="1.6"/><path d="M24 6 L24 15 M21.5 8.5 L24 6 L26.5 8.5 M21.5 12.5 L24 15 L26.5 12.5" stroke-width="2"/>',
   heads:'<circle cx="8.5" cy="17" r="3.6"/>'},
- {id:'b3',name:'옆으로 허리 굽히기',color:'#6e44b0',tempo:2000,unit:'회',
+ {id:'b3',g:'체력 운동',name:'옆으로 허리 굽히기',color:'#6e44b0',tempo:2000,unit:'회',
   lines:'<path d="M20 26 Q20 19 24 14 M15.4 7.2 L32.6 20.8 M20 26 L15 35 M20 26 L25 35"/><path d="M8 25 Q3 16 9 8 M5.3 9.6 L9 8 L8.5 12 M8 21 L8 25 L4.6 23" stroke-width="2"/>',
   heads:'<circle cx="27.4" cy="9.7" r="3.6"/>'},
- {id:'b4',name:'목 돌리기',color:'#c07c00',tempo:2500,unit:'회',
+ {id:'b4',g:'체력 운동',name:'목 돌리기',color:'#c07c00',tempo:2500,unit:'회',
   lines:'<path d="M9 32 Q20 25 31 32 M20 22 L20 28"/><path d="M10.6 20.4 A10 10 0 1 1 29.4 20.4 M32.8 17.5 L29.4 20.4 L28.6 16" stroke-width="2.2"/>',
   heads:'<circle cx="20" cy="17" r="5"/>'},
- {id:'b5',name:'스쿼트',color:'#0f7f86',tempo:1800,unit:'회',
+ {id:'b5',g:'체력 운동',name:'스쿼트',color:'#0f7f86',tempo:1800,unit:'회',
   lines:'<path d="M21 12.5 L18 23 L28 24.5 L26 34 M20 16 L32 16"/><path d="M8 9 L8 27 M5.5 11.5 L8 9 L10.5 11.5 M5.5 24.5 L8 27 L10.5 24.5" stroke-width="2"/><path d="M4 35 L37 35" stroke-width="1.6"/>',
   heads:'<circle cx="22" cy="8.6" r="3.6"/>'},
- {id:'b6',name:'제자리 달리기',color:'#d0561a',tempo:700,unit:'회',
+ {id:'b6',g:'체력 운동',name:'제자리 달리기',color:'#d0561a',tempo:700,unit:'회',
   lines:'<path d="M22 12 L19 23 M21 15 L27 20 L30 16 M21 15 L14 18 L12 14 M19 23 L25 27 L24 34 M19 23 L13 29 L9 27"/><path d="M31 8 L37 8 M32 12.5 L38 12.5" stroke-width="2"/>',
   heads:'<circle cx="23" cy="8.2" r="3.6"/>'},
- {id:'b7',name:'무릎 올리기',color:'#b8366f',tempo:900,unit:'회',
+ {id:'b7',g:'체력 운동',name:'무릎 올리기',color:'#b8366f',tempo:900,unit:'회',
   lines:'<path d="M18 11 L18 23 L18 35 M18 23 L27 23 L27 31 M18 14 L11 19 M18 14 L24 18"/><path d="M33 31 L33 21 M30.5 23.5 L33 21 L35.5 23.5" stroke-width="2"/>',
   heads:'<circle cx="18" cy="7.5" r="3.6"/>'},
- {id:'b8',name:'런지',color:'#7a5230',tempo:2000,unit:'회',
+ {id:'b8',g:'체력 운동',name:'런지',color:'#7a5230',tempo:2000,unit:'회',
   lines:'<path d="M19 12 L19 22 M19 15 L15 21 M19 15 L23 21 M19 22 L28 24 L28 33 M19 22 L12 29 L6 33"/><path d="M2 35 L38 35" stroke-width="1.6"/>',
   heads:'<circle cx="19" cy="8" r="3.6"/>'},
- {id:'b9',name:'머리 위 손뼉',color:'#4f7320',tempo:700,unit:'회',
+ {id:'b9',g:'체력 운동',name:'머리 위 손뼉',color:'#4f7320',tempo:700,unit:'회',
   lines:'<path d="M20 20.5 L20 29 M20 22 L13.5 15 L18.5 7.5 M20 22 L26.5 15 L21.5 7.5 M20 29 L15.5 36 M20 29 L24.5 36"/><path d="M15.5 5.5 L13 3.5 M24.5 5.5 L27 3.5 M14.5 9 L11 9 M25.5 9 L29 9" stroke-width="1.8"/>',
   heads:'<circle cx="20" cy="16.8" r="3.2"/>'},
- {id:'b10',name:'한 발 서기',color:'#3b4a9e',tempo:1000,unit:'초',
+ {id:'b10',g:'체력 운동',name:'한 발 서기',color:'#3b4a9e',tempo:1000,unit:'초',
   lines:'<path d="M20 11 L20 23 L20 35 M20 23 L26 28 L30 24 M20 14 L8 14 M20 14 L32 14"/><path d="M14 35 L26 35" stroke-width="1.6"/>',
   heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
- {id:'b11',name:'플랭크',color:'#56606e',tempo:1000,unit:'초',
+ {id:'b11',g:'체력 운동',name:'플랭크',color:'#56606e',tempo:1000,unit:'초',
   lines:'<path d="M12 20 L34 26.5 L36 30 M13 21 L13 30 L20 30"/><path d="M3 31.5 L38 31.5" stroke-width="1.6"/><path d="M26 4.5 A5.5 5.5 0 1 1 25.99 4.5 M26 7 L26 10 L28.2 11.4" stroke-width="1.8"/>',
-  heads:'<circle cx="8.5" cy="18" r="3.6"/>'}
+  heads:'<circle cx="8.5" cy="18" r="3.6"/>'},
+ {id:'l1',g:'이동',name:'걷기',color:'#1f9e6e',tempo:1000,unit:'회',
+  lines:'<path d="M18 11 L18 23 M18 14 L12 20 M18 14 L24 19 M18 23 L23 34 M18 23 L13 34"/><path d="M4 36.5 L28 36.5" stroke-width="1.6"/><path d="M28 9 L37 9 M34.5 6.5 L37 9 L34.5 11.5" stroke-width="2"/>',
+  heads:'<circle cx="18" cy="7.5" r="3.6"/>'},
+ {id:'l7',g:'이동',name:'달리기',color:'#d32f2f',tempo:700,unit:'회',
+  lines:'<path d="M22 11 L18 22 M21 14 L27 18 L30 14 M21 14 L14 17 L11 22 M18 22 L25 27 L24 34 M18 22 L12 29 L6 28"/><path d="M2 10 L9 10 M3 15 L8 15" stroke-width="1.6"/>',
+  heads:'<circle cx="23" cy="7.5" r="3.6"/>'},
+ {id:'l2',g:'이동',name:'점핑',color:'#f57c00',tempo:1000,unit:'회',
+  lines:'<path d="M18 9.5 L18 21 M18 12 L11 5 M18 12 L25 5 M18 21 L15 29 M18 21 L21 29"/><path d="M6 35.5 L30 35.5" stroke-width="1.6"/><path d="M34 31 L34 17 M31.5 19.5 L34 17 L36.5 19.5" stroke-width="2"/>',
+  heads:'<circle cx="18" cy="5.8" r="3.6"/>'},
+ {id:'l3',g:'이동',name:'호핑',color:'#3478d4',tempo:900,unit:'회',
+  lines:'<path d="M17 10 L17 22 M17 13 L11 18 M17 13 L23 17 M17 22 L17 31 M17 22 L23 26 L25 22"/><path d="M8 35.5 L28 35.5" stroke-width="1.6"/><path d="M33 31 L33 17 M30.5 19.5 L33 17 L35.5 19.5" stroke-width="2"/>',
+  heads:'<circle cx="17" cy="6.5" r="3.6"/>'},
+ {id:'l8',g:'이동',name:'리핑',color:'#8e5bd6',tempo:1200,unit:'회',
+  lines:'<path d="M20 9 L20 19 M20 12 L12 7 M20 12 L28 7 M20 19 L9 24 M20 19 L31 24"/><path d="M4 35 Q20 23 36 35 M32 32.6 L36 35 L31.4 35.6" stroke-width="1.6"/>',
+  heads:'<circle cx="20" cy="5.5" r="3.4"/>'},
+ {id:'l4',g:'이동',name:'스키핑',color:'#c2185b',tempo:900,unit:'회',
+  lines:'<path d="M21 11 L19 22 M20.5 14 L14 9 M20.5 14 L26 18 M19 22 L22 32 M19 22 L26 20 L27 27"/><path d="M3 37 Q9 31 15 37 Q21 31 27 37 Q33 31 39 37" stroke-width="1.6"/>',
+  heads:'<circle cx="21.5" cy="7.5" r="3.6"/>'},
+ {id:'l9',g:'이동',name:'갤로핑',color:'#6d4c41',tempo:900,unit:'회',
+  lines:'<path d="M18 11 L18 22 M18 14 L25 17 M18 14 L11 17 M18 22 L26 27 L28 33 M18 22 L13 29 L9 33"/><path d="M3 37 Q10 33 17 37 Q24 33 31 37" stroke-width="1.6"/><path d="M28 7 L37 7 M34.5 4.5 L37 7 L34.5 9.5" stroke-width="2"/>',
+  heads:'<circle cx="18" cy="7.5" r="3.6"/>'},
+ {id:'l5',g:'이동',name:'사이드스텝',color:'#d99a00',tempo:1000,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L12 19 M20 14 L28 19 M20 23 L13 34 M20 23 L27 34"/><path d="M2.5 27 L9 27 M5 24.5 L2.5 27 L5 29.5 M37.5 27 L31 27 M35 24.5 L37.5 27 L35 29.5" stroke-width="2"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'l10',g:'이동',name:'슬라이딩',color:'#0097a7',tempo:1000,unit:'회',
+  lines:'<path d="M17 11 L17 23 M17 14 L9 18 M17 14 L25 18 M17 23 L10 34 M17 23 L24 34"/><path d="M26 6 L37 6 M34.5 3.5 L37 6 L34.5 8.5" stroke-width="2"/><path d="M2 36.5 L8 36.5 M3 32.5 L7 32.5 M28 36.5 L38 36.5" stroke-width="1.6"/>',
+  heads:'<circle cx="17" cy="7.5" r="3.6"/>'},
+ {id:'l11',g:'이동',name:'구르기',color:'#283593',tempo:2200,unit:'회',
+  lines:'<path d="M12 30 Q10 15 24 14 M24 14 L29 23 L21 27 M15 22 L23 25"/><path d="M29 6 A12 12 0 0 1 36 20 M36 20 L33 18.2 M36 20 L37.8 16.6" stroke-width="2"/><path d="M3 37.5 L37 37.5" stroke-width="1.6"/>',
+  heads:'<circle cx="15" cy="33.5" r="3.4"/>'},
+ {id:'l6',g:'이동',name:'기어가기',color:'#689f38',tempo:1200,unit:'회',
+  lines:'<path d="M23 15 L13 21 L10 31 M13 21 L16 31 M23 15 L31 31 M23 15 L28 31"/><path d="M3 33.5 L38 33.5" stroke-width="1.6"/><path d="M16 7 L5 7 M8 4.5 L5 7 L8 9.5" stroke-width="2"/>',
+  heads:'<circle cx="9" cy="18.5" r="3.6"/>'},
+ {id:'n9',g:'비이동',name:'돌리기',color:'#e53935',tempo:1500,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L9 14 M20 14 L31 14 M20 23 L16 35 M20 23 L24 35"/><path d="M4.5 14 A4.5 4.5 0 1 1 9 18.5 M9 18.5 L6.4 17.6 M9 18.5 L8 21 M35.5 14 A4.5 4.5 0 1 0 31 18.5 M31 18.5 L33.6 17.6 M31 18.5 L32 21" stroke-width="1.8"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n10',g:'비이동',name:'털기',color:'#00acc1',tempo:600,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L13 23 M20 14 L27 23 M20 23 L16 35 M20 23 L24 35"/><path d="M5 21 L8.5 24 L5 27 L8.5 30 M35 21 L31.5 24 L35 27 L31.5 30" stroke-width="1.6"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n5',g:'비이동',name:'흔들기',color:'#795548',tempo:1000,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L12 21 M20 14 L28 21 M20 23 L16 35 M20 23 L24 35"/><path d="M8 26 Q4 19 8 12 M5.5 13.5 L8 12 L8.6 15 M32 26 Q36 19 32 12 M34.5 13.5 L32 12 L31.4 15" stroke-width="1.8"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n4',g:'비이동',name:'돌기',color:'#ad1457',tempo:2000,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L13 20 M20 14 L27 20 M20 23 L17 32 M20 23 L23 32"/><path d="M9 29 A11 5 0 1 0 31 29 M31 29 L28 27 M31 29 L33.5 26.5" stroke-width="2"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n11',g:'비이동',name:'꺾기',color:'#3949ab',tempo:1500,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L12 18 L12 9 M20 14 L28 18 L28 9 M20 23 L13 28 L15 35 M20 23 L27 28 L25 35"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n2',g:'비이동',name:'펴기',color:'#ef6c00',tempo:2000,unit:'회',
+  lines:'<path d="M20 13 L20 24 M20 15 L16.5 3 M20 15 L23.5 3 M20 24 L17 35 M20 24 L23 35"/><path d="M8 31 L8 13 M5.5 15.5 L8 13 L10.5 15.5 M32 31 L32 13 M29.5 15.5 L32 13 L34.5 15.5" stroke-width="2"/>',
+  heads:'<circle cx="20" cy="9.5" r="3.4"/>'},
+ {id:'n1',g:'비이동',name:'구부리기',color:'#00897b',tempo:2000,unit:'회',
+  lines:'<path d="M24 19 L24 35 M24 19 L13 22 M13 22 L15 33"/><path d="M14 13 Q24 5 31 13 M27 10.3 L31 13 L31.5 8.3" stroke-width="2"/>',
+  heads:'<circle cx="10.5" cy="26" r="3.6"/>'},
+ {id:'n12',g:'비이동',name:'움츠리기와 늘리기',color:'#7b1fa2',tempo:2200,unit:'회',
+  lines:'<path d="M6 33 Q5 25 11 26 Q16 28 15 33"/><path d="M27 13 L27 25 M27 15 L23.5 5 M27 15 L30.5 5 M27 25 L25 35 M27 25 L29 35"/><path d="M16.5 25 L21 19.5 M18 19.5 L21 19.5 L21 22.5" stroke-width="1.8"/>',
+  heads:'<circle cx="9.5" cy="22.5" r="3"/><circle cx="27" cy="9.5" r="3"/>'},
+ {id:'n8',g:'비이동',name:'균형잡기',color:'#9e9d24',tempo:1000,unit:'초',
+  lines:'<path d="M22 22 L22 35 M22 22 L11 20 M22 22 L36 19 M16 21 L19 12 M16 21 L13 12"/><path d="M15 35.5 L29 35.5" stroke-width="1.6"/>',
+  heads:'<circle cx="7.5" cy="19.5" r="3.6"/>'},
+ {id:'n3',g:'비이동',name:'비틀기',color:'#1e88e5',tempo:1800,unit:'회',
+  lines:'<path d="M20 11 L20 23 M20 14 L33 12 M20 14 L14 17.5 M20 23 L15 35 M20 23 L25 35"/><path d="M9 20 Q20 30 31 20 M27.2 20.4 L31 20 L30.4 23.8" stroke-width="2"/>',
+  heads:'<circle cx="20" cy="7.5" r="3.6"/>'},
+ {id:'n13',g:'비이동',name:'들기',color:'#546e7a',tempo:1800,unit:'회',
+  lines:'<path d="M20 15 L20 25 M20 17.5 L14 9.5 M20 17.5 L26 9.5 M20 25 L15 36 M20 25 L25 36"/><path d="M11 3 L29 3 L29 8.5 L11 8.5 Z" stroke-width="2"/>',
+  heads:'<circle cx="20" cy="12" r="3.3"/>'},
+ {id:'m1',g:'조작',name:'던지기',color:'#2e7d32',tempo:1500,unit:'회',
+  lines:'<path d="M17 11 L17 23 M17 14 L26 8 M17 14 L10 19 M17 23 L23 34 M17 23 L11 34"/><path d="M23 3 L27 3.5 M24 7 L27.5 6" stroke-width="1.6"/>',
+  heads:'<circle cx="17" cy="7.5" r="3.6"/><circle cx="31.5" cy="5" r="2.8"/>'},
+ {id:'m2',g:'조작',name:'받기',color:'#c62828',tempo:1500,unit:'회',
+  lines:'<path d="M15 11 L15 23 M15 14 L24 15.5 M15 15 L24 19 M15 23 L11 34 M15 23 L20 34"/><path d="M33 13.5 L37.5 11.5 M33 20 L37.5 22" stroke-width="1.6"/>',
+  heads:'<circle cx="15" cy="7.5" r="3.6"/><circle cx="28.5" cy="17" r="2.8"/>'},
+ {id:'m4',g:'조작',name:'치기',color:'#6a1b9a',tempo:1500,unit:'회',
+  lines:'<path d="M17 11 L17 23 M17 14 L24 16 M17 15 L24 17.5 M17 23 L11 34 M17 23 L23 34"/><path d="M24 17 L37 8" stroke-width="2.8"/><path d="M6 13 Q9 4 19 2.5" stroke-width="1.6"/>',
+  heads:'<circle cx="17" cy="7.5" r="3.6"/><circle cx="35" cy="19" r="2.4"/>'},
+ {id:'m3',g:'조작',name:'차기',color:'#1565c0',tempo:1500,unit:'회',
+  lines:'<path d="M16 11 L17 23 M16 14 L9 18 M16 14 L23 16 M17 23 L14 35 M17 23 L27 28"/><path d="M4 36 L38 36" stroke-width="1.6"/><path d="M35.5 27 L38.5 25 M35.5 31.5 L38.5 32.5" stroke-width="1.6"/>',
+  heads:'<circle cx="16" cy="7.5" r="3.6"/><circle cx="31" cy="31.2" r="2.8"/>'},
+ {id:'m6',g:'조작',name:'굴리기',color:'#00838f',tempo:1800,unit:'회',
+  lines:'<path d="M19 14 L12 22 M19 15 L26 29 M19 15 L12 11 M12 22 L20 26 L20 34 M12 22 L4 33"/><path d="M2 36.5 L38 36.5" stroke-width="1.6"/><path d="M35 33.5 L38.5 33.5" stroke-width="1.6"/>',
+  heads:'<circle cx="21.5" cy="10.5" r="3.6"/><circle cx="31" cy="33.6" r="2.8"/>'},
+ {id:'m5',g:'조작',name:'튀기기',color:'#e65100',tempo:800,unit:'회',
+  lines:'<path d="M16 11 L16 23 M16 14 L24 21 M16 14 L10 20 M16 23 L12 35 M16 23 L21 35"/><path d="M33 21 L33 34 M30.5 23.5 L33 21 L35.5 23.5 M30.5 31.5 L33 34 L35.5 31.5" stroke-width="2"/>',
+  heads:'<circle cx="16" cy="7.5" r="3.6"/><circle cx="26" cy="28" r="3"/>'},
+ {id:'m7',g:'조작',name:'되받아치기',color:'#ad1457',tempo:1200,unit:'회',
+  lines:'<path d="M16 11 L16 23 M16 14 L24 9 M16 14 L9 19 M16 23 L12 35 M16 23 L21 35"/><path d="M38 19 L33 15" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M31 7 L37 2 M34 2 L37 2 L37 5" stroke-width="1.8"/>',
+  heads:'<circle cx="16" cy="7.5" r="3.6"/><circle cx="28.5" cy="11" r="2.8"/>'},
+ {id:'m8',g:'조작',name:'볼 멈추기',color:'#827717',tempo:1500,unit:'회',
+  lines:'<path d="M15 11 L15 23 M15 14 L8 19 M15 14 L22 19 M15 23 L12 36 M15 23 L24 28"/><path d="M3 36.5 L31 36.5" stroke-width="1.6"/><path d="M34 27 L34 35 M37.5 27 L37.5 35" stroke-width="2"/>',
+  heads:'<circle cx="15" cy="7.5" r="3.6"/><circle cx="26" cy="32.6" r="3.4"/>'}
 ];
+
+var GROUPS=[['체력 운동','기본 체력 운동'],['이동','이동 움직임 기술'],['비이동','비이동 움직임 기술'],['조작','조작 움직임 기술 (공 없이 흉내 내기)'],['내 동작','내가 만든 동작']];
 var BMAP={};BUILTIN.forEach(function(b){BMAP[b.id]=b;});
 var PALETTE=['#2e8b47','#c8372d','#2a62b8','#6e44b0','#c07c00','#0f7f86','#d0561a','#b8366f','#7a5230','#4f7320','#3b4a9e','#56606e'];
 var TEMPOS=[[800,'빠르게'],[1200,'보통'],[1800,'천천히'],[2500,'아주 천천히']];
 var MAXSEL=8,MAXCUSTOM=30;
 var PCOLORS=['#34495e','#8a5a3c','#3f6e62','#7a6a3f'];
-var SEATS={2:['bottom','top'],3:['bottom','left','top'],4:['bottom','left','top','right']};
-var SEATNAME={bottom:'아래쪽',left:'왼쪽',top:'위쪽',right:'오른쪽'};
-var DIR={bottom:90,left:180,top:270,right:0};
-var ROT={bottom:0,left:90,top:180,right:-90};
+var SEATS={2:['bottom','top'],3:['bottom','ul','ur'],4:['bottom','left','top','right']};
+var SEATNAME={bottom:'아래쪽',left:'왼쪽',top:'위쪽',right:'오른쪽',ul:'왼쪽 위',ur:'오른쪽 위'};
+var DIR={bottom:90,left:180,top:270,right:0,ul:210,ur:330}; /* 3명은 120도 간격 */
+var ROT={bottom:0,left:90,top:180,right:-90,ul:120,ur:-120};
 var DIST=[[1,5],[2,3],[3,3],[4,2],[5,1]]; /* 기호 수, 장수 (동작당 14장) */
 var POS={1:[[50,70]],2:[[27,32],[73,108]],3:[[27,32],[50,70],[73,108]],
          4:[[27,32],[73,32],[27,108],[73,108]],5:[[27,32],[73,32],[27,108],[73,108],[50,70]]};
@@ -265,7 +498,7 @@ function symFor(a){
 function symbolSVG(id){return symFor(A(id));}
 function repsFor(a,n){return a.unit==='초'?n*2:n;}
 function cardSVG(c,cls){
-  var s='<svg class="'+(cls||'cardsvg')+'" viewBox="0 0 100 140"><rect x="1" y="1" width="98" height="138" rx="6" fill="#fffdf8" stroke="#bfb5a1" stroke-width="1.4"/>';
+  var s='<svg class="'+(cls||'cardsvg')+'" viewBox="0 0 100 140"><rect x="1" y="1" width="98" height="138" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>';
   POS[c.n].forEach(function(p){s+='<g transform="translate('+(p[0]-20)+' '+(p[1]-20)+')">'+(c.obj?symFor(c.obj):symbolSVG(c.a))+'</g>';});
   return s+'</svg>';
 }
@@ -322,7 +555,18 @@ function tempoLabel(ms){for(var k=0;k<TEMPOS.length;k++){if(TEMPOS[k][0]===ms){r
 function renderSetup(warn){
   fixActs();
   var ap=$('#actPick');ap.innerHTML='';
-  allActs().forEach(function(a){
+  GROUPS.forEach(function(gr){
+    var list=gr[0]==='내 동작'?cfg.custom:BUILTIN.filter(function(b){return b.g===gr[0];});
+    if(!list.length){return;}
+    var nOn=list.filter(function(a){return cfg.acts.indexOf(a.id)>=0;}).length;
+    var hd=document.createElement('div');hd.className='grp grp'+ap.querySelectorAll('.grp').length;
+    hd.innerHTML='<b>'+esc(gr[1])+'</b><span>'+list.length+'개 중 '+nOn+'개 선택</span>';
+    ap.appendChild(hd);
+    var box=document.createElement('div');box.className='acts';ap.appendChild(box);
+    renderActBtns(box,list);
+  });
+  function renderActBtns(box,list){
+  list.forEach(function(a){
     var b=document.createElement('button');b.type='button';
     var on=cfg.acts.indexOf(a.id)>=0;
     b.className='act'+(on?' sel':'');
@@ -334,12 +578,13 @@ function renderSetup(warn){
       else { if(cfg.acts.length>=MAXSEL){renderSetup('max');return;} cfg.acts.push(a.id); }
       save();renderSetup();
     };
-    ap.appendChild(b);
+    box.appendChild(b);
   });
+  }
   var h=$('#actHint'),msg;
   if(warn==='min'){msg='동작은 2개 이상 골라야 합니다.';}
   else if(warn==='max'){msg='동작은 '+MAXSEL+'개까지 고를 수 있습니다.';}
-  else{msg='사용할 동작을 누르세요(2~'+MAXSEL+'개, 3~5개 권장). 동작 1개당 카드 14장, 지금 덱은 '+(cfg.acts.length*14)+'장입니다.';}
+  else{msg='사용할 동작을 누르세요(2~'+MAXSEL+'개, 3~5개 권장). 여러 그룹에서 섞어 골라도 됩니다. 동작 1개당 카드 14장, 지금 덱은 '+(cfg.acts.length*14)+'장입니다.';}
   var byColor={},dup=[];
   cfg.acts.forEach(function(id){var a=A(id),c=a.color.toLowerCase();if(byColor[c]){dup.push(byColor[c]+'·'+a.name);}else{byColor[c]=a.name;}});
   h.className='hint'+(warn?' warn':'');
@@ -505,13 +750,13 @@ function startGame(){
   });
   S={P:P,turn:0,locked:false,paused:false,ended:false,timeLeft:cfg.time*60,timer:null,phase:'ready',ready:{}};
   buildBoard();render();
-  show('game');
+  show('game');layoutPanels();
 }
 /* 시작 전 확인: 모두 자기 종 버튼을 한 번씩 눌러야 시작 */
 function readyCount(){return Object.keys(S.ready).length;}
 function markReady(i){
   if(!S||S.phase!=='ready'||S.locked||S.paused||S.ready[i])return;
-  S.ready[i]=true;tone(880,.18,'triangle',.25);render();
+  S.ready[i]=true;tone(880,.18,'triangle',.25);bellShake();render();
   if(readyCount()<S.P.length)return;
   S.locked=true;
   setTimeout(function(){
@@ -544,6 +789,74 @@ function buildBoard(){
     p.el=el;board.appendChild(el);
   });
 }
+
+/* 3명: 화면 가운데를 기준으로 120도 간격 배치 (화면 비율에 맞춰 자동 계산) */
+function seatPlace(a,r,w,h,W,H,m){
+  var ar=a*Math.PI/180,rr=r*Math.PI/180;
+  var hw=(w*Math.abs(Math.cos(rr))+h*Math.abs(Math.sin(rr)))/2;
+  var hh=(w*Math.abs(Math.sin(rr))+h*Math.abs(Math.cos(rr)))/2;
+  var ca=Math.cos(ar),sa=Math.sin(ar),t=1e9;
+  if(ca>1e-6){t=Math.min(t,(W/2-m-hw)/ca);}
+  if(ca<-1e-6){t=Math.min(t,(W/2-m-hw)/(-ca));}
+  if(sa>1e-6){t=Math.min(t,(H/2-m-hh)/sa);}
+  if(sa<-1e-6){t=Math.min(t,(H/2-m-hh)/(-sa));}
+  var cx=W/2+t*ca,cy=H/2+t*sa;
+  var ux=Math.cos(rr),uy=Math.sin(rr),vx=-Math.sin(rr),vy=Math.cos(rr);
+  var pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(q){
+    return [cx+q[0]*w/2*ux+q[1]*h/2*vx,cy+q[0]*w/2*uy+q[1]*h/2*vy];
+  });
+  return {cx:cx,cy:cy,t:t,h:h,pts:pts};
+}
+function polyAxes(p){
+  var out=[];
+  for(var i=0;i<p.length;i++){
+    var q=p[(i+1)%p.length],dx=q[0]-p[i][0],dy=q[1]-p[i][1],L=Math.sqrt(dx*dx+dy*dy)||1;
+    out.push([-dy/L,dx/L]);
+  }
+  return out;
+}
+function polySep(p,q,gap){
+  var ax=polyAxes(p).concat(polyAxes(q));
+  for(var k=0;k<ax.length;k++){
+    var a=p.map(function(v){return v[0]*ax[k][0]+v[1]*ax[k][1];});
+    var b=q.map(function(v){return v[0]*ax[k][0]+v[1]*ax[k][1];});
+    var amax=Math.max.apply(null,a),amin=Math.min.apply(null,a);
+    var bmax=Math.max.apply(null,b),bmin=Math.min.apply(null,b);
+    if(amax+gap<=bmin||bmax+gap<=amin){return true;}
+  }
+  return false;
+}
+function layoutPanels(){
+  if(!S||!S.P||!S.P.length){return;}
+  if(S.P.length!==3){
+    S.P.forEach(function(p){
+      p.el.style.left='';p.el.style.top='';p.el.style.bottom='';p.el.style.transform='';
+    });
+    return;
+  }
+  var g=$('#game'),W=g.clientWidth,H=g.clientHeight;
+  if(!W||!H){return;}
+  var vm=Math.min(W,H)/100,m=0.6*vm,gap=1*vm,bellR=15*vm;
+  var pw=S.P[0].el.offsetWidth,ph=S.P[0].el.offsetHeight;
+  var pr=[[W-7.5*vm,1*vm],[W-1*vm,1*vm],[W-1*vm,7.5*vm],[W-7.5*vm,7.5*vm]];
+  var sc=1,R=null;
+  for(sc=1;sc>=0.6;sc-=0.025){
+    R=S.P.map(function(p){return seatPlace(DIR[p.seat],ROT[p.seat],pw*sc,ph*sc,W,H,m);});
+    var ok=R.every(function(x){return x.t-x.h/2>=bellR;});
+    for(var i=0;ok&&i<R.length;i++){
+      if(!polySep(R[i].pts,pr,gap)){ok=false;}
+      for(var j=i+1;ok&&j<R.length;j++){if(!polySep(R[i].pts,R[j].pts,gap)){ok=false;}}
+    }
+    if(ok){break;}
+  }
+  if(sc<0.6){sc=0.6;}
+  S.P.forEach(function(p,i){
+    p.el.style.bottom='auto';
+    p.el.style.left=R[i].cx+'px';p.el.style.top=R[i].cy+'px';
+    p.el.style.transform='translate(-50%,-50%) rotate('+ROT[p.seat]+'deg) scale('+sc.toFixed(3)+')';
+  });
+}
+window.addEventListener('resize',function(){layoutPanels();});
 function buildBell(){
   var list=S.P.map(function(p,i){return {i:i,ang:DIR[p.seat]};}).sort(function(a,b){return a.ang-b.ang;});
   var n=list.length,r=96,s='';
@@ -554,11 +867,11 @@ function buildBell(){
     var x0=(r*Math.cos(a0*rad)).toFixed(2),y0=(r*Math.sin(a0*rad)).toFixed(2);
     var x1=(r*Math.cos(a1*rad)).toFixed(2),y1=(r*Math.sin(a1*rad)).toFixed(2);
     var p=S.P[o.i],col=p.out?'#9a9488':p.color,on=(S.phase==='ready'&&S.ready[o.i]);
-    s+='<path class="sec'+(on?' hit':'')+'" data-i="'+o.i+'" d=""M0 0 L'+x0+' '+y0+' A'+r+' '+r+' 0 '+((a1-a0)>180?1:0)+' 1 '+x1+' '+y1+' Z" fill="'+col+'" stroke="#f4efe4" stroke-width="3"/>';
+    s+='<path class="sec'+(on?' hit':'')+'" data-i="'+o.i+'" d="M0 0 L'+x0+' '+y0+' A'+r+' '+r+' 0 '+((a1-a0)>180?1:0)+' 1 '+x1+' '+y1+' Z" fill="'+col+'" stroke="#2b2b2b" stroke-width="3.5"/>';
   });
-  s+='<circle r="46" fill="#c9a227" stroke="#8f7316" stroke-width="3"/>';
-  if(S.phase==='ready'){s+='<text text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#fff">'+readyCount()+'/'+S.P.length+'</text>';}
-  else{s+='<circle r="14" fill="#a8861c"/>';}
+  s+='<circle r="96" fill="none" stroke="#2b2b2b" stroke-width="4"/><circle r="46" fill="#ffc933" stroke="#2b2b2b" stroke-width="4"/><ellipse cx="-15" cy="-19" rx="15" ry="8" fill="#fff" fill-opacity=".6" transform="rotate(-35 -15 -19)"/>';
+  if(S.phase==='ready'){s+='<text text-anchor="middle" dominant-baseline="central" font-size="28" font-family="Jua,sans-serif" fill="#2b2b2b">'+readyCount()+'/'+S.P.length+'</text>';}
+  else{s+='<circle r="14" fill="#ff922b" stroke="#2b2b2b" stroke-width="3.5"/>';}
   bellEl.innerHTML=s;
 }
 function fmt(t){var m=Math.floor(t/60),x=t%60;return m+':'+(x<10?'0':'')+x;}
@@ -622,7 +935,7 @@ function pressBell(i){
   ring(i);
 }
 function ring(i){
-  S.locked=true;ding();
+  S.locked=true;ding();bellShake();
   var tops=S.P.map(function(p){return p.pile[p.pile.length-1];}).filter(Boolean);
   var cnt={};tops.forEach(function(c){cnt[c.a]=(cnt[c.a]||0)+c.n;});
   var hit=null;Object.keys(cnt).forEach(function(a){if(cnt[a]===5&&hit===null){hit=a;}});
@@ -680,7 +993,9 @@ function endGame(reason){
 var ov=$('#overlay');
 function clearOv(){if(ovT){clearTimeout(ovT);ovT=null;}if(ovI){clearInterval(ovI);ovI=null;}}
 function hideOverlay(){clearOv();ov.className='';OVH=[];}
-function setCounter(t){ov.querySelectorAll('.counter').forEach(function(e){e.textContent=t;});}
+function setCounter(t){ov.querySelectorAll('.counter').forEach(function(e){e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');});}
+function bellShake(){var w=$('#bellWrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
+function confetti(){var c=['#ff6b6b','#ffd43b','#51cf66','#339af0','#cc5de8','#ff922b'],h='<div class="confetti">';for(var k=0;k<28;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+c[k%6]+';animation-delay:'+(Math.random()*.7).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.3).toFixed(2)+'s;--r:'+Math.floor(Math.random()*720-360)+'deg"></i>';}return h+'</div>';}
 function showOverlay(o){
   clearOv();
   var counting=(o.act!==undefined&&o.reps>0);
@@ -697,6 +1012,7 @@ function showOverlay(o){
   ov.querySelector('.half.top').innerHTML=h;
   ov.querySelector('.half.bottom').innerHTML=h;
   ov.className='on '+(o.kind||'');
+  if(o.kind==='ok'){ov.querySelectorAll('.half').forEach(function(hf){hf.insertAdjacentHTML('beforeend',confetti());});}
   if(counting){
     var c=0,tempo=(A(o.act).unit==='초'?1000:A(o.act).tempo);
     ovT=setTimeout(function(){
@@ -726,6 +1042,7 @@ $('#pauseBtn').addEventListener('click',function(){
   ]});
 });
 $('#startBtn').addEventListener('click',startGame);
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.ringbtn');if(!b)return;b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');setTimeout(function(){b.classList.remove('boing');},500);},true);
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 document.addEventListener('contextmenu',function(e){if(e.target.closest('input,textarea')){return;}e.preventDefault();});
 document.addEventListener('dblclick',function(e){e.preventDefault();});
