@@ -268,6 +268,10 @@ fieldset:nth-of-type(1){--lg:#ffd43b}fieldset:nth-of-type(2){--lg:#ffa8c5}fields
 .panel.rang{background:var(--pc)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media (max-width:600px){h1.logo{font-size:38px}h1.logo .bellico{width:42px;height:42px}}
+
+.ovcheck{font-size:15px;color:#e8590c;margin-top:4px;animation:ckblink 1s ease-in-out infinite}
+@keyframes ckblink{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.ovcheck{animation:none}}
 </style>
 </head>
 <body>
@@ -991,6 +995,7 @@ function endGame(reason){
 
 /* ===== 안내 화면 (위·아래 양쪽으로 표시) ===== */
 var ov=$('#overlay');
+var PREVIEW_MS=2000; /* 종을 친 뒤 동작을 확인하는 시간(밀리초). 3초로 바꾸려면 3000 */
 function clearOv(){if(ovT){clearTimeout(ovT);ovT=null;}if(ovI){clearInterval(ovI);ovI=null;}}
 function hideOverlay(){clearOv();ov.className='';OVH=[];}
 function setCounter(t){ov.querySelectorAll('.counter').forEach(function(e){e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');});}
@@ -1005,7 +1010,7 @@ function showOverlay(o){
     '<div class="ovtext"><div class="ovtitle">'+o.title+'</div>'+
     (o.sub?'<div class="ovsub">'+o.sub+'</div>':'')+
     (o.mini?'<div class="minis">'+o.mini+'</div>':'')+
-    (counting?'<div class="ovtask">'+o.who+' <b>'+esc(A(o.act).name)+' '+o.reps+A(o.act).unit+'</b></div><div class="counter">준비</div>':'')+
+    (counting?'<div class="ovtask">'+o.who+' <b>'+esc(A(o.act).name)+' '+o.reps+A(o.act).unit+'</b></div><div class="ovcheck">동작을 확인하세요!</div><div class="counter"></div>':'')+
     (o.list||'')+
     '<div class="ovbtns">'+btns.map(function(b,k){return '<button type="button" data-k="'+k+'"'+(counting&&b.wait?' disabled':'')+'>'+b.label+'</button>';}).join('')+'</div>'+
     '</div></div>';
@@ -1014,8 +1019,11 @@ function showOverlay(o){
   ov.className='on '+(o.kind||'');
   if(o.kind==='ok'){ov.querySelectorAll('.half').forEach(function(hf){hf.insertAdjacentHTML('beforeend',confetti());});}
   if(counting){
-    var c=0,tempo=(A(o.act).unit==='초'?1000:A(o.act).tempo);
-    ovT=setTimeout(function(){
+    var c=0,tempo=(A(o.act).unit==='초'?1000:A(o.act).tempo),left=Math.round(PREVIEW_MS/1000);
+    /* 동작 확인 시간: 2 → 1 → 시작! 후에 세기 시작 */
+    setCounter(left>0?left+'':'시작!');
+    var startCount=function(){
+      setCounter('시작!');beep(false);ov.querySelectorAll('.ovcheck').forEach(function(e){e.style.visibility='hidden';});
       ovI=setInterval(function(){
         c++;beep(c===o.reps);setCounter(c+' / '+o.reps);
         if(c>=o.reps){
@@ -1023,7 +1031,13 @@ function showOverlay(o){
           ovT=setTimeout(function(){setCounter('완료!');ov.querySelectorAll('button[disabled]').forEach(function(b){b.disabled=false;});},500);
         }
       },tempo);
-    },1200);
+    };
+    var tick=function(){
+      left--;
+      if(left<=0){ovT=null;startCount();}
+      else{setCounter(left+'');ovT=setTimeout(tick,1000);}
+    };
+    if(left>0){ovT=setTimeout(tick,1000);}else{startCount();}
   }
 }
 ov.addEventListener('click',function(e){
